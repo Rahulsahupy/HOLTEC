@@ -1,0 +1,531 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',sans-serif;background:#0a1628;color:#e2f5f0;overflow-x:hidden;}
+  :root{--teal:#1D9E75;--teal-light:#5DCAA5;--teal-dark:#0F6E56;--teal-deep:#085041;--teal-glow:rgba(29,158,117,0.3);}
+
+  .scene{position:relative;min-height:100vh;background:linear-gradient(160deg,#04342C 0%,#0a1628 40%,#04342C 100%);}
+  .grid-overlay{position:absolute;inset:0;background-image:linear-gradient(rgba(29,158,117,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(29,158,117,0.07) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;}
+
+  /* NAV */
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 40px;position:relative;z-index:10;border-bottom:1px solid rgba(29,158,117,0.2);background:rgba(4,52,44,0.6);backdrop-filter:blur(12px);}
+  .nav-logo{display:flex;align-items:center;gap:12px;}
+  .nav-logo img{width:44px;height:44px;object-fit:contain;border-radius:8px;background:#fff;padding:3px;}
+  .nav-logo-text{font-size:20px;font-weight:700;color:#9FE1CB;letter-spacing:1px;}
+  .nav-links{display:flex;gap:28px;list-style:none;}
+  .nav-links a{text-decoration:none;color:#9FE1CB;font-size:13px;font-weight:500;letter-spacing:.5px;transition:color .2s;}
+  .nav-links a:hover{color:#5DCAA5;}
+  .nav-right{display:flex;align-items:center;gap:14px;}
+  .login-btn{display:flex;align-items:center;gap:7px;padding:9px 20px;border:1.5px solid var(--teal);border-radius:8px;color:#9FE1CB;font-size:13px;font-weight:500;cursor:pointer;background:rgba(29,158,117,0.08);transition:all .2s;}
+  .login-btn:hover{background:rgba(29,158,117,0.22);color:#fff;}
+  .login-btn i{font-size:16px;}
+
+  /* HERO */
+  .hero{display:flex;align-items:center;justify-content:space-between;padding:60px 40px 40px;gap:40px;position:relative;z-index:2;}
+  .hero-text{flex:1;max-width:560px;}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(29,158,117,0.15);border:1px solid rgba(29,158,117,0.35);border-radius:20px;padding:6px 16px;font-size:12px;color:#5DCAA5;margin-bottom:20px;letter-spacing:.5px;}
+  .hero-badge i{font-size:14px;}
+  h1.hero-title{font-size:46px;font-weight:700;line-height:1.15;color:#fff;margin-bottom:16px;}
+  h1.hero-title span{color:#1D9E75;}
+  .hero-sub{font-size:16px;color:#9FE1CB;line-height:1.7;margin-bottom:30px;opacity:.85;}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn-primary{padding:13px 28px;background:var(--teal);border:none;border-radius:9px;color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;letter-spacing:.3px;}
+  .btn-primary:hover{background:#0F6E56;transform:translateY(-2px);}
+  .btn-outline{padding:13px 28px;background:transparent;border:1.5px solid rgba(93,202,165,.5);border-radius:9px;color:#9FE1CB;font-size:14px;font-weight:500;cursor:pointer;transition:all .2s;}
+  .btn-outline:hover{border-color:var(--teal-light);color:#fff;}
+
+  /* 3D FACTORY SCENE */
+  .hero-3d{flex:0 0 380px;position:relative;}
+  .factory-wrap{position:relative;width:380px;height:320px;}
+
+  /* STATS STRIP */
+  .stats-strip{display:flex;justify-content:space-around;padding:24px 40px;border-top:1px solid rgba(29,158,117,0.15);border-bottom:1px solid rgba(29,158,117,0.15);background:rgba(8,80,65,0.3);position:relative;z-index:2;}
+  .stat-item{text-align:center;}
+  .stat-num{font-size:28px;font-weight:700;color:#5DCAA5;}
+  .stat-label{font-size:12px;color:#9FE1CB;opacity:.7;margin-top:3px;letter-spacing:.4px;}
+
+  /* AFRICA MAP SECTION */
+  .africa-section{padding:50px 40px;position:relative;z-index:2;}
+  .section-head{text-align:center;margin-bottom:36px;}
+  .section-head h2{font-size:32px;font-weight:700;color:#fff;margin-bottom:8px;}
+  .section-head h2 span{color:#1D9E75;}
+  .section-head p{color:#9FE1CB;opacity:.75;font-size:15px;}
+  .africa-layout{display:flex;gap:32px;align-items:flex-start;}
+  .africa-map-container{flex:0 0 340px;position:relative;}
+  .africa-sites{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+
+  /* SERVICES */
+  .services-section{padding:50px 40px;position:relative;z-index:2;}
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px;}
+  .service-card{background:rgba(8,80,65,0.35);border:1px solid rgba(29,158,117,0.2);border-radius:14px;padding:22px;transition:all .25s;cursor:pointer;position:relative;overflow:hidden;}
+  .service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--teal),transparent);opacity:0;transition:opacity .3s;}
+  .service-card:hover{background:rgba(8,80,65,0.55);border-color:rgba(29,158,117,0.45);transform:translateY(-4px);}
+  .service-card:hover::before{opacity:1;}
+  .service-icon{width:42px;height:42px;background:rgba(29,158,117,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;}
+  .service-icon i{font-size:22px;color:#5DCAA5;}
+  .service-card h3{font-size:14px;font-weight:600;color:#e2f5f0;margin-bottom:7px;}
+  .service-card p{font-size:12px;color:#9FE1CB;opacity:.7;line-height:1.6;}
+
+  /* AFRICA SITE CARD */
+  .site-card{background:rgba(8,80,65,0.35);border:1px solid rgba(29,158,117,0.2);border-radius:12px;padding:16px;transition:all .2s;}
+  .site-card:hover{border-color:rgba(29,158,117,.5);background:rgba(8,80,65,.55);}
+  .site-card-top{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .site-dot{width:10px;height:10px;border-radius:50%;background:#1D9E75;box-shadow:0 0 8px rgba(29,158,117,.6);}
+  .site-name{font-size:13px;font-weight:600;color:#9FE1CB;}
+  .site-country{font-size:11px;color:#5DCAA5;opacity:.8;}
+  .site-detail{font-size:11px;color:#9FE1CB;opacity:.6;}
+
+  /* FOOTER */
+  .footer{padding:28px 40px;border-top:1px solid rgba(29,158,117,.15);display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;background:rgba(4,52,44,.4);}
+  .footer-copy{font-size:12px;color:#9FE1CB;opacity:.5;}
+  .footer-links{display:flex;gap:20px;}
+  .footer-links a{font-size:12px;color:#9FE1CB;opacity:.5;text-decoration:none;}
+  .footer-links a:hover{opacity:1;color:#5DCAA5;}
+
+  /* FLOATING PARTICLES */
+  .particle{position:absolute;border-radius:50%;background:rgba(29,158,117,0.4);animation:float linear infinite;pointer-events:none;}
+  @keyframes float{0%{transform:translateY(0) rotate(0deg);opacity:.6;}100%{transform:translateY(-600px) rotate(360deg);opacity:0;}}
+
+  /* 3D BUILDING PULSE */
+  @keyframes pulse{0%,100%{opacity:.9;}50%{opacity:.5;}}
+  @keyframes rise{0%{transform:scaleY(0);}100%{transform:scaleY(1);}}
+</style>
+
+<div class="scene">
+  <div class="grid-overlay"></div>
+
+  <!-- Floating particles -->
+  <div class="particle" style="width:4px;height:4px;left:10%;top:80%;animation-duration:12s;animation-delay:0s;"></div>
+  <div class="particle" style="width:3px;height:3px;left:25%;top:90%;animation-duration:9s;animation-delay:2s;"></div>
+  <div class="particle" style="width:5px;height:5px;left:70%;top:85%;animation-duration:14s;animation-delay:4s;"></div>
+  <div class="particle" style="width:3px;height:3px;left:85%;top:75%;animation-duration:11s;animation-delay:1s;"></div>
+  <div class="particle" style="width:4px;height:4px;left:50%;top:95%;animation-duration:10s;animation-delay:3s;"></div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-logo">
+      <img src="/mnt/user-data/uploads/logocrm.jpg" alt="Holtec Logo" onerror="this.style.display='none'">
+      <span class="nav-logo-text">HOLTEC</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#">Solutions</a></li>
+      <li><a href="#">Projects</a></li>
+      <li><a href="#">Africa</a></li>
+      <li><a href="#">Expertise</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="login-btn" onclick="document.getElementById('login-modal').style.display='flex'">
+        <i class="ti ti-user-circle" aria-hidden="true"></i>
+        Client Portal
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <i class="ti ti-building-factory-2" aria-hidden="true"></i>
+        Global Cement Consulting Since 1970
+      </div>
+      <h1 class="hero-title">Engineering the Future of <span>Cement</span> Infrastructure</h1>
+      <p class="hero-sub">Comprehensive consulting solutions across the full cement project lifecycle — from geological surveys to plant commissioning and operational excellence.</p>
+      <div class="hero-cta">
+        <button class="btn-primary">Explore Solutions</button>
+        <button class="btn-outline">View Africa Projects</button>
+      </div>
+    </div>
+
+    <!-- 3D SVG Factory -->
+    <div class="hero-3d">
+      <div class="factory-wrap">
+        <svg viewBox="0 0 380 320" xmlns="http://www.w3.org/2000/svg" width="380" height="320">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#04342C" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#0a1628" stop-opacity="0.4"/>
+            </linearGradient>
+            <linearGradient id="tealFace" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#085041"/>
+              <stop offset="100%" stop-color="#0F6E56"/>
+            </linearGradient>
+            <linearGradient id="tealTop" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1D9E75"/>
+              <stop offset="100%" stop-color="#0F6E56"/>
+            </linearGradient>
+            <linearGradient id="tealSide" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#04342C"/>
+              <stop offset="100%" stop-color="#085041"/>
+            </linearGradient>
+            <linearGradient id="siloGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#0F6E56"/>
+              <stop offset="100%" stop-color="#085041"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Ground shadow -->
+          <ellipse cx="190" cy="295" rx="160" ry="14" fill="rgba(0,0,0,0.35)"/>
+
+          <!-- ============ MAIN FACTORY BUILDING (isometric) ============ -->
+          <!-- Base platform - front face -->
+          <polygon points="60,270 220,270 220,290 60,290" fill="#085041"/>
+          <polygon points="220,270 300,255 300,275 220,290" fill="#04342C"/>
+          <polygon points="60,270 220,255 300,255 220,270" fill="#1D9E75" opacity="0.5"/>
+
+          <!-- Main building front -->
+          <polygon points="80,200 220,200 220,270 80,270" fill="url(#tealFace)"/>
+          <!-- Main building side -->
+          <polygon points="220,200 300,180 300,255 220,270" fill="url(#tealSide)"/>
+          <!-- Main building top -->
+          <polygon points="80,200 220,185 300,180 220,200" fill="url(#tealTop)"/>
+
+          <!-- Windows front -->
+          <rect x="95" y="215" width="22" height="16" rx="2" fill="rgba(93,202,165,0.25)" stroke="#1D9E75" stroke-width="0.5"/>
+          <rect x="128" y="215" width="22" height="16" rx="2" fill="rgba(93,202,165,0.25)" stroke="#1D9E75" stroke-width="0.5"/>
+          <rect x="161" y="215" width="22" height="16" rx="2" fill="rgba(93,202,165,0.25)" stroke="#1D9E75" stroke-width="0.5"/>
+          <rect x="95" y="242" width="22" height="16" rx="2" fill="rgba(93,202,165,0.15)" stroke="#1D9E75" stroke-width="0.5"/>
+          <rect x="128" y="242" width="22" height="16" rx="2" fill="rgba(93,202,165,0.35)" stroke="#1D9E75" stroke-width="0.5"/>
+          <rect x="161" y="242" width="22" height="16" rx="2" fill="rgba(93,202,165,0.15)" stroke="#1D9E75" stroke-width="0.5"/>
+
+          <!-- Door -->
+          <rect x="190" y="247" width="20" height="23" rx="2" fill="rgba(4,52,44,0.8)" stroke="#1D9E75" stroke-width="0.5"/>
+
+          <!-- ============ CHIMNEY / SILOS ============ -->
+          <!-- Silo 1 -->
+          <rect x="230" y="155" width="24" height="100" rx="2" fill="url(#siloGrad)"/>
+          <ellipse cx="242" cy="155" rx="12" ry="5" fill="#1D9E75"/>
+          <!-- Silo 2 -->
+          <rect x="258" y="165" width="22" height="90" rx="2" fill="url(#siloGrad)"/>
+          <ellipse cx="269" cy="165" rx="11" ry="4.5" fill="#1D9E75"/>
+
+          <!-- Chimney -->
+          <rect x="285" y="120" width="16" height="135" rx="2" fill="#0F6E56"/>
+          <ellipse cx="293" cy="120" rx="8" ry="3.5" fill="#1D9E75"/>
+
+          <!-- Smoke puffs -->
+          <circle cx="293" cy="110" r="7" fill="rgba(159,225,203,0.12)" style="animation:pulse 2s ease-in-out infinite"/>
+          <circle cx="290" cy="98" r="9" fill="rgba(159,225,203,0.08)" style="animation:pulse 2s ease-in-out infinite;animation-delay:.5s"/>
+          <circle cx="295" cy="86" r="11" fill="rgba(159,225,203,0.05)" style="animation:pulse 2s ease-in-out infinite;animation-delay:1s"/>
+
+          <!-- ============ SMALL STRUCTURE LEFT ============ -->
+          <polygon points="40,240 90,240 90,270 40,270" fill="#0F6E56"/>
+          <polygon points="90,240 120,228 120,258 90,270" fill="#085041"/>
+          <polygon points="40,240 90,228 120,228 90,240" fill="#1D9E75" opacity="0.6"/>
+
+          <!-- ============ CONVEYOR BELT ============ -->
+          <line x1="120" y1="240" x2="80" y2="270" stroke="#1D9E75" stroke-width="3" stroke-dasharray="4 3" opacity="0.7"/>
+
+          <!-- ============ CRANE ============ -->
+          <line x1="148" y1="200" x2="148" y2="130" stroke="#5DCAA5" stroke-width="2"/>
+          <line x1="148" y1="130" x2="220" y2="130" stroke="#5DCAA5" stroke-width="2"/>
+          <line x1="220" y1="130" x2="220" y2="160" stroke="#5DCAA5" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <circle cx="220" cy="162" r="4" fill="#1D9E75"/>
+
+          <!-- ============ POWER LINES / CABLES ============ -->
+          <line x1="30" y1="170" x2="80" y2="200" stroke="rgba(93,202,165,0.3)" stroke-width="1"/>
+          <line x1="30" y1="180" x2="80" y2="210" stroke="rgba(93,202,165,0.3)" stroke-width="1"/>
+
+          <!-- ============ DATA OVERLAYS ============ -->
+          <!-- Status badge 1 -->
+          <rect x="10" y="55" width="110" height="38" rx="6" fill="rgba(8,80,65,0.85)" stroke="rgba(29,158,117,0.5)" stroke-width="0.5"/>
+          <circle cx="24" cy="74" r="5" fill="#1D9E75" opacity="0.9"/>
+          <text x="34" y="70" font-size="10" fill="#9FE1CB" font-family="Inter,sans-serif" font-weight="600">Capacity</text>
+          <text x="34" y="83" font-size="12" fill="#5DCAA5" font-family="Inter,sans-serif" font-weight="700">5,000 TPD</text>
+
+          <!-- Status badge 2 -->
+          <rect x="255" y="55" width="115" height="38" rx="6" fill="rgba(8,80,65,0.85)" stroke="rgba(29,158,117,0.5)" stroke-width="0.5"/>
+          <circle cx="269" cy="74" r="5" fill="#1D9E75" opacity="0.9" style="animation:pulse 1.5s ease-in-out infinite"/>
+          <text x="280" y="70" font-size="10" fill="#9FE1CB" font-family="Inter,sans-serif" font-weight="600">WHR Power</text>
+          <text x="280" y="83" font-size="12" fill="#5DCAA5" font-family="Inter,sans-serif" font-weight="700">12 MW Online</text>
+
+          <!-- Status badge 3 -->
+          <rect x="128" y="18" width="120" height="38" rx="6" fill="rgba(8,80,65,0.85)" stroke="rgba(29,158,117,0.5)" stroke-width="0.5"/>
+          <circle cx="142" cy="37" r="5" fill="#5DCAA5" opacity="0.9"/>
+          <text x="153" y="33" font-size="10" fill="#9FE1CB" font-family="Inter,sans-serif" font-weight="600">Project Phase</text>
+          <text x="153" y="46" font-size="12" fill="#5DCAA5" font-family="Inter,sans-serif" font-weight="700">Commissioning</text>
+
+          <!-- Corner glows -->
+          <circle cx="80" cy="200" r="4" fill="#1D9E75" opacity="0.8"/>
+          <circle cx="220" cy="200" r="4" fill="#1D9E75" opacity="0.8"/>
+          <circle cx="220" cy="270" r="4" fill="#1D9E75" opacity="0.8"/>
+
+          <!-- Ground line -->
+          <line x1="30" y1="290" x2="350" y2="290" stroke="rgba(29,158,117,0.2)" stroke-width="1"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS STRIP -->
+  <div class="stats-strip">
+    <div class="stat-item">
+      <div class="stat-num">55+</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">180+</div>
+      <div class="stat-label">Cement Plants Built</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">$3.5B+</div>
+      <div class="stat-label">Procurement Value</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">60+</div>
+      <div class="stat-label">Mine Projects</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">40+</div>
+      <div class="stat-label">Countries Served</div>
+    </div>
+  </div>
+
+  <!-- AFRICA MAP SECTION -->
+  <section class="africa-section">
+    <div class="section-head">
+      <h2>Holtec <span>Uthopia</span> — Africa Operations</h2>
+      <p>Strategic cement project presence across the African continent</p>
+    </div>
+    <div class="africa-layout">
+      <!-- Africa SVG Map -->
+      <div class="africa-map-container">
+        <svg viewBox="0 0 340 420" xmlns="http://www.w3.org/2000/svg" width="340" height="420">
+          <defs>
+            <radialGradient id="mapGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#1D9E75" stop-opacity="0.15"/>
+              <stop offset="100%" stop-color="#1D9E75" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect x="0" y="0" width="340" height="420" fill="url(#mapGlow)" rx="14"/>
+
+          <!-- Simplified Africa outline -->
+          <path d="
+            M120,18 L175,15 L215,22 L245,30 L265,45 L275,65 L280,85 L278,105
+            L285,120 L290,140 L288,160 L285,178 L290,195 L292,215
+            L288,235 L280,255 L270,272 L255,288 L240,305 L225,320
+            L210,335 L200,350 L190,360 L180,368 L170,375
+            L160,368 L150,355 L138,338 L125,318 L112,298
+            L98,278 L85,258 L72,238 L62,215 L55,192
+            L50,170 L48,148 L52,125 L55,105 L60,88
+            L65,70 L72,55 L82,40 L95,28 L120,18 Z
+          " fill="rgba(8,80,65,0.5)" stroke="rgba(29,158,117,0.45)" stroke-width="1.5"/>
+
+          <!-- Internal geography hints -->
+          <path d="M100,100 Q170,80 240,110" stroke="rgba(29,158,117,0.1)" stroke-width="1" fill="none"/>
+          <path d="M80,180 Q170,155 270,175" stroke="rgba(29,158,117,0.1)" stroke-width="1" fill="none"/>
+          <path d="M90,250 Q170,230 265,248" stroke="rgba(29,158,117,0.1)" stroke-width="1" fill="none"/>
+
+          <!-- Equator line -->
+          <line x1="50" y1="220" x2="292" y2="220" stroke="rgba(29,158,117,0.15)" stroke-width="1" stroke-dasharray="5 4"/>
+          <text x="295" y="224" font-size="8" fill="rgba(93,202,165,0.4)" font-family="Inter,sans-serif">EQ</text>
+
+          <!-- UTHOPIA SITE - Central Africa highlighted -->
+          <!-- Glow circle for Uthopia -->
+          <circle cx="175" cy="210" r="32" fill="rgba(29,158,117,0.12)" stroke="rgba(29,158,117,0.3)" stroke-width="1" stroke-dasharray="4 3"/>
+          <circle cx="175" cy="210" r="18" fill="rgba(29,158,117,0.2)" stroke="rgba(29,158,117,0.5)" stroke-width="1"/>
+          <circle cx="175" cy="210" r="8" fill="#1D9E75" stroke="#5DCAA5" stroke-width="1.5"/>
+          <circle cx="175" cy="210" r="4" fill="#9FE1CB"/>
+
+          <!-- Uthopia label -->
+          <rect x="128" y="248" width="94" height="26" rx="5" fill="rgba(4,52,44,0.9)" stroke="rgba(29,158,117,0.6)" stroke-width="1"/>
+          <text x="175" y="259" text-anchor="middle" font-size="9" fill="#5DCAA5" font-family="Inter,sans-serif" font-weight="700">UTHOPIA SITE</text>
+          <text x="175" y="269" text-anchor="middle" font-size="8" fill="#9FE1CB" font-family="Inter,sans-serif" opacity="0.7">Central Africa Region</text>
+
+          <!-- Other project markers -->
+          <!-- North Africa -->
+          <circle cx="165" cy="68" r="5" fill="#0F6E56" stroke="#5DCAA5" stroke-width="1"/>
+          <text x="175" y="65" font-size="8" fill="#9FE1CB" font-family="Inter,sans-serif">Morocco</text>
+
+          <!-- West Africa -->
+          <circle cx="100" cy="190" r="5" fill="#0F6E56" stroke="#5DCAA5" stroke-width="1"/>
+          <text x="60" y="187" font-size="8" fill="#9FE1CB" font-family="Inter,sans-serif">Ghana</text>
+
+          <!-- East Africa -->
+          <circle cx="240" cy="195" r="5" fill="#0F6E56" stroke="#5DCAA5" stroke-width="1"/>
+          <text x="248" y="192" font-size="8" fill="#9FE1CB" font-family="Inter,sans-serif">Kenya</text>
+
+          <!-- South Africa -->
+          <circle cx="175" cy="348" r="5" fill="#0F6E56" stroke="#5DCAA5" stroke-width="1"/>
+          <text x="183" y="345" font-size="8" fill="#9FE1CB" font-family="Inter,sans-serif">S. Africa</text>
+
+          <!-- Ethiopia -->
+          <circle cx="228" cy="158" r="5" fill="#0F6E56" stroke="#5DCAA5" stroke-width="1"/>
+          <text x="236" y="155" font-size="8" fill="#9FE1CB" font-family="Inter,sans-serif">Ethiopia</text>
+
+          <!-- Connection lines from Uthopia -->
+          <line x1="175" y1="210" x2="165" y2="68" stroke="rgba(29,158,117,0.2)" stroke-width="1" stroke-dasharray="3 4"/>
+          <line x1="175" y1="210" x2="100" y2="190" stroke="rgba(29,158,117,0.2)" stroke-width="1" stroke-dasharray="3 4"/>
+          <line x1="175" y1="210" x2="240" y2="195" stroke="rgba(29,158,117,0.2)" stroke-width="1" stroke-dasharray="3 4"/>
+          <line x1="175" y1="210" x2="175" y2="348" stroke="rgba(29,158,117,0.2)" stroke-width="1" stroke-dasharray="3 4"/>
+          <line x1="175" y1="210" x2="228" y2="158" stroke="rgba(29,158,117,0.2)" stroke-width="1" stroke-dasharray="3 4"/>
+
+          <!-- Scale -->
+          <text x="175" y="408" text-anchor="middle" font-size="9" fill="rgba(93,202,165,0.4)" font-family="Inter,sans-serif">Africa Region — Holtec Uthopia</text>
+        </svg>
+      </div>
+
+      <!-- Site Cards -->
+      <div class="africa-sites">
+        <div class="site-card" style="grid-column:1/-1;background:rgba(29,158,117,0.12);border-color:rgba(29,158,117,0.4);">
+          <div class="site-card-top">
+            <div class="site-dot" style="width:14px;height:14px;box-shadow:0 0 12px rgba(29,158,117,0.8);"></div>
+            <div>
+              <div class="site-name" style="font-size:15px;color:#5DCAA5;">Uthopia — Flagship Hub</div>
+              <div class="site-country">Central Africa · Operational 2024</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:24px;margin-top:8px;">
+            <div><div style="font-size:11px;color:#5DCAA5;font-weight:600;">5,000 TPD</div><div class="site-detail">Clinker Capacity</div></div>
+            <div><div style="font-size:11px;color:#5DCAA5;font-weight:600;">12 MW</div><div class="site-detail">WHR Power</div></div>
+            <div><div style="font-size:11px;color:#5DCAA5;font-weight:600;">AFR Ready</div><div class="site-detail">Alt Fuel System</div></div>
+          </div>
+        </div>
+
+        <div class="site-card">
+          <div class="site-card-top">
+            <div class="site-dot"></div>
+            <div>
+              <div class="site-name">Morocco</div>
+              <div class="site-country">North Africa</div>
+            </div>
+          </div>
+          <div class="site-detail">Greenfield plant — completed</div>
+        </div>
+
+        <div class="site-card">
+          <div class="site-card-top">
+            <div class="site-dot"></div>
+            <div>
+              <div class="site-name">Ethiopia</div>
+              <div class="site-country">East Africa</div>
+            </div>
+          </div>
+          <div class="site-detail">Process optimization — ongoing</div>
+        </div>
+
+        <div class="site-card">
+          <div class="site-card-top">
+            <div class="site-dot"></div>
+            <div>
+              <div class="site-name">Ghana</div>
+              <div class="site-country">West Africa</div>
+            </div>
+          </div>
+          <div class="site-detail">Brownfield expansion — active</div>
+        </div>
+
+        <div class="site-card">
+          <div class="site-card-top">
+            <div class="site-dot"></div>
+            <div>
+              <div class="site-name">Kenya</div>
+              <div class="site-country">East Africa</div>
+            </div>
+          </div>
+          <div class="site-detail">Mine scheduling — complete</div>
+        </div>
+
+        <div class="site-card">
+          <div class="site-card-top">
+            <div class="site-dot"></div>
+            <div>
+              <div class="site-name">South Africa</div>
+              <div class="site-country">Southern Africa</div>
+            </div>
+          </div>
+          <div class="site-detail">Asset management — active</div>
+        </div>
+
+        <div class="site-card">
+          <div class="site-card-top">
+            <div class="site-dot"></div>
+            <div>
+              <div class="site-name">Tanzania</div>
+              <div class="site-country">East Africa</div>
+            </div>
+          </div>
+          <div class="site-detail">Feasibility study — completed</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section class="services-section">
+    <div class="section-head">
+      <h2>Integrated <span>Service Portfolio</span></h2>
+      <p>Full-lifecycle cement industry consulting — pre-project to operations</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><i class="ti ti-search" aria-hidden="true"></i></div>
+        <h3>Pre-Project Phase</h3>
+        <p>Feasibility studies, geological surveys, market analysis, and techno-economic reports for new investments.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="ti ti-ruler-2" aria-hidden="true"></i></div>
+        <h3>Basic Engineering</h3>
+        <p>Plant layout, process design, flow sheets, and power network for greenfield & brownfield projects.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="ti ti-package" aria-hidden="true"></i></div>
+        <h3>Procurement</h3>
+        <p>$3.5B+ in procurement managed globally — plant, machinery, utility systems and services.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="ti ti-building-factory" aria-hidden="true"></i></div>
+        <h3>Project Engineering</h3>
+        <p>Detailed mechanical, electrical, civil and instrumentation engineering under one integrated team.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="ti ti-chart-line" aria-hidden="true"></i></div>
+        <h3>Plant Operations</h3>
+        <p>Process optimization, capacity balancing, AFR utilization and online plant analytics (OPA).</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="ti ti-mountain" aria-hidden="true"></i></div>
+        <h3>Mining Operations</h3>
+        <p>Mine scheduling, resource life enhancement, CADE/QSO software and remote monitoring.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-copy">© 2024 Holtec Consulting Pvt Ltd — Cement Industry Specialists since 1970</div>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Contact</a>
+      <a href="#">Africa Hub</a>
+    </div>
+  </footer>
+</div>
+
+<!-- LOGIN MODAL -->
+<div id="login-modal" style="display:none;position:fixed;inset:0;z-index:999;background:rgba(4,52,44,0.85);backdrop-filter:blur(8px);align-items:center;justify-content:center;">
+  <div style="background:#0a1e18;border:1px solid rgba(29,158,117,0.4);border-radius:16px;padding:36px;width:340px;position:relative;">
+    <button onclick="document.getElementById('login-modal').style.display='none'" style="position:absolute;top:14px;right:14px;background:none;border:none;color:#9FE1CB;cursor:pointer;font-size:20px;">
+      <i class="ti ti-x" aria-hidden="true"></i>
+    </button>
+    <div style="text-align:center;margin-bottom:24px;">
+      <div style="width:52px;height:52px;background:rgba(29,158,117,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;">
+        <i class="ti ti-user-circle" style="font-size:28px;color:#5DCAA5;" aria-hidden="true"></i>
+      </div>
+      <div style="font-size:18px;font-weight:600;color:#e2f5f0;">Client Portal</div>
+      <div style="font-size:12px;color:#9FE1CB;opacity:.6;margin-top:4px;">Holtec Uthopia — Africa Hub</div>
+    </div>
+    <div style="margin-bottom:14px;">
+      <label style="font-size:12px;color:#9FE1CB;opacity:.7;display:block;margin-bottom:6px;">Email Address</label>
+      <input type="email" placeholder="you@company.com" style="width:100%;padding:10px 14px;background:rgba(8,80,65,0.4);border:1px solid rgba(29,158,117,0.3);border-radius:8px;color:#e2f5f0;font-size:14px;outline:none;"/>
+    </div>
+    <div style="margin-bottom:22px;">
+      <label style="font-size:12px;color:#9FE1CB;opacity:.7;display:block;margin-bottom:6px;">Password</label>
+      <input type="password" placeholder="••••••••" style="width:100%;padding:10px 14px;background:rgba(8,80,65,0.4);border:1px solid rgba(29,158,117,0.3);border-radius:8px;color:#e2f5f0;font-size:14px;outline:none;"/>
+    </div>
+    <button style="width:100%;padding:12px;background:#1D9E75;border:none;border-radius:9px;color:#fff;font-size:14px;font-weight:600;cursor:pointer;margin-bottom:12px;">Sign In to Portal</button>
+    <div style="text-align:center;font-size:12px;color:#9FE1CB;opacity:.5;">Forgot password? <a href="#" style="color:#5DCAA5;opacity:1;">Reset here</a></div>
+  </div>
+</div>
